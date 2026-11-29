@@ -90,11 +90,27 @@ spec:
           command:
             - sh
             - -c
+            # The member is named by the pod's full DNS name, which Kubernetes also writes into the pod's own
+            # /etc/hosts: mongod finds itself at start-up without a DNS lookup, so a restart onto a new pod IP can't
+            # race DNS and leave the set without a primary (2026-11-29). Other pods resolve the name through DNS.
+            # Converges: no config -> initiate; a config with another host name -> rewrite it (forced, works even
+            # when mongod has lost track of itself); already right -> nothing.
             - |
               for i in $(seq 1 60); do
                 mongosh --quiet --host mongo-0.mongo --eval '
-                  try { rs.status().ok }
-                  catch (e) { rs.initiate({_id: "rs0", members: [{_id: 0, host: "mongo-0.mongo:27017"}]}).ok }
+                  const host = "mongo-0.mongo.ddd-microservices-lab-sit.svc.cluster.local:27017";
+                  const conf = db.getSiblingDB("local").system.replset.findOne();
+                  if (!conf) {
+                    print("initiating with " + host);
+                    quit(rs.initiate({_id: "rs0", members: [{_id: 0, host: host}]}).ok ? 0 : 1);
+                  }
+                  if (conf.members[0].host !== host) {
+                    print("member " + conf.members[0].host + " -> " + host);
+                    conf.members[0].host = host;
+                    conf.version++;
+                    quit(db.adminCommand({replSetReconfig: conf, force: true}).ok ? 0 : 1);
+                  }
+                  print("replica set already uses " + host);
                 ' && exit 0
                 sleep 5
               done
