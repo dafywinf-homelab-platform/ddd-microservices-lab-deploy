@@ -28,6 +28,8 @@ ingress:
   enabled: false
   className: traefik
   host: ""
+  # More names for the same service (e.g. a second domain); TLS from Traefik's default certificate
+  extraHosts: []
 
 # Prometheus scraping, for services that expose /actuator/prometheus
 serviceMonitor:

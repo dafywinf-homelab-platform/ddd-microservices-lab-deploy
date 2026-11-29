@@ -18,7 +18,9 @@ resources:
 
 ingress:
   enabled: true
-  host: inventory-service-sit.192-168-86-10.sslip.io
+  host: inventory-service-sit.home.dafydd-winfield.uk
+  extraHosts:
+    - inventory-service-sit.192-168-86-10.sslip.io
 
 # inventory-service exposes /actuator/prometheus; the cluster's Prometheus picks up ServiceMonitors in any namespace
 serviceMonitor:

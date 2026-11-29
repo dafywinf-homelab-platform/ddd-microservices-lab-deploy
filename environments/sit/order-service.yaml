@@ -20,4 +20,6 @@ resources:
 
 ingress:
   enabled: true
-  host: order-service-sit.192-168-86-10.sslip.io
+  host: order-service-sit.home.dafydd-winfield.uk
+  extraHosts:
+    - order-service-sit.192-168-86-10.sslip.io
