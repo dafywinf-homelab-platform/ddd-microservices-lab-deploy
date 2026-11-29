@@ -9,6 +9,11 @@ metadata:
 spec:
   # Headless: gives the pod the stable name mongo-0.mongo, which is the replica set member's address
   clusterIP: None
+  # Publish mongo-0.mongo as soon as the pod has an IP, not only once it is Ready. At start-up mongod looks itself up
+  # by that name to find itself in the replica set config. Without this, a restart that changes the pod IP finds no
+  # (or the old) DNS record, mongod decides it is not a member, never rechecks, and the set has no primary
+  # ("Our replica set config is invalid or we are not a member of it"). Seen 2026-11-29 after a worker reboot.
+  publishNotReadyAddresses: true
   selector:
     app.kubernetes.io/name: mongo
   ports:
