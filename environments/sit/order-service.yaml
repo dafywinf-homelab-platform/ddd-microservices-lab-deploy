@@ -23,3 +23,7 @@ ingress:
   host: order-service-sit.home.dafydd-winfield.uk
   extraHosts:
     - order-service-sit.192-168-86-10.sslip.io
+
+# order-service exposes /actuator/prometheus from 1.6.0; the cluster's Prometheus picks up ServiceMonitors in any namespace
+serviceMonitor:
+  enabled: true
