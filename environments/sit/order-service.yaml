@@ -1,7 +1,7 @@
 # order-service in SIT. Renovate moves image.tag to each new release (version and digest) and merges it itself.
 image:
   repository: ghcr.io/dafywinf/order-service
-  tag: 1.6.0@sha256:cb5c0f9eca998d012f28a492858d265d8ff5b1c4ea9828b8dfb950cb2bc66267
+  tag: 1.6.1@sha256:55888115e27198e19aad4abf7f759896320d6fb9a3927a969b92707fa1d256c8
 
 port: 8081
 
