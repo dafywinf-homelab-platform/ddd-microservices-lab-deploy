@@ -6,9 +6,7 @@ image:
 port: 8081
 
 env:
-  # order-service's application.yml still uses the Boot 3 key spring.data.mongodb.uri; set both so either works
   SPRING_MONGODB_URI: mongodb://mongo-0.mongo:27017/orders?replicaSet=rs0
-  SPRING_DATA_MONGODB_URI: mongodb://mongo-0.mongo:27017/orders?replicaSet=rs0
   SPRING_KAFKA_BOOTSTRAP_SERVERS: redpanda-0.redpanda:9092
 
 resources:
