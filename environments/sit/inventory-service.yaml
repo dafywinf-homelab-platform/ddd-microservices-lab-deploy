@@ -1,7 +1,7 @@
 # inventory-service in SIT. Renovate moves image.tag to each new release (version and digest) and merges it itself.
 image:
   repository: ghcr.io/dafywinf/inventory-service
-  tag: 1.7.0@sha256:c6e5203f9fc82af35df54a145396de1399ddcd6f8dfa86b13ba95dc4b69fa19f
+  tag: 1.7.1@sha256:087fab459be1942dae1e5fdb5e1308c9a963cb7f1decf7c443ba3ce93eb253d4
 
 port: 8082
 
